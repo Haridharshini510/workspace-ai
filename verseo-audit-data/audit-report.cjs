@@ -1,0 +1,15 @@
+﻿const fs=require('fs')
+const rows=[
+['390','Phone','Move .hero-glyphs and its SVG children out of normal flow. Five 40px graphics push the heading from y149 to y349. Reduce the header from 76px to roughly 63px and button spacing from 12px to 6px. Keep the active chip label visible.'],
+['900','Tablet','Add a tablet layout in landing.css. At 900px use 40px gutters, 52px hero type, 42px section titles and two 142px buttons side by side. Review useNarrow in motion.tsx separately for sticky behavior.'],
+['1280','Desktop','Center the supporting text. Expand the prompt from about 516px to 574px. Match the receding dashboard, grid intersections, sky crop and small patterned icons. At 1440px increase the wrapper cap so content spans 1360px instead of 1270px.'],
+[3,'Use cases','Align the active row and its shadow. Match the icon artwork, text wrapping and the divider positions.'],
+[5,'Workflow','Match the cloud layer, translucent step cards and outlined panel cells. Retune the sticky travel and transitions together. At 1280px the workflow heading is 66px early and Results is 218px early.'],
+[7,'Results','Match the card widths, icon rail spacing and logo assets. The counters are captured during animation.'],
+[9,'Examples and tools','Replace the simplified React previews with matching detailed artwork. Match the image crops and remove the heavy sky treatment behind the tools strip.'],
+[11,'Pricing','Align the billing toggle, plan features and card heights. Route the plan buttons to /contact-us.'],
+[12,'FAQ','Match the copy lengths and row spacing. The reference heading is at y11431 and the local one at y11221.']
+]
+let out='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Verseo comparison</title><style>body{margin:4%;font:16px/1.5 system-ui;background:#f2f3f6;color:#192334}main{max-width:1550px;margin:auto}p{max-width:850px}section{border-top:1px solid #cad1db;margin:36px auto}div{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0}img{width:100%;display:block;border-radius:6px;cursor:zoom-in}img.zoom{position:fixed;inset:0;margin:auto;max-height:100vh;object-fit:contain;background:#101720ed;cursor:zoom-out}figcaption{font-weight:600;padding:10px 0}a{color:#3155bd}</style><main><h1>Verseo and workspace.ai</h1><p>Chrome captures of the <a href="https://verseo.framer.website/">live reference</a> and the production build. Select an image to enlarge it. Lower sections use nearby scroll positions at 1280px. Motion and lazy loading can affect individual frames.</p>'
+for(let [k,title,note] of rows){out+='<section><h2>'+title+'</h2><p>'+note+'</p><div '+(k==='390'?'style="max-width:792px"':'')+'>';for(let i of [0,1]){let file=(typeof k==='string'?'audit'+i+k:'section'+i+'-'+k)+'.jpg';out+='<figure><figcaption>'+(i?'Local build':'Verseo')+'</figcaption><img alt="'+title+'" onclick="this.classList.toggle(&quot;zoom&quot;)" src="data:image/jpeg;base64,'+fs.readFileSync(file).toString('base64')+'"></figure>'}out+='</div></section>'}
+fs.writeFileSync('Verseo-comparison.html',out+'</main>')

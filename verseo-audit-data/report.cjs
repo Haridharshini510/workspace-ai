@@ -1,0 +1,13 @@
+﻿const fs=require('fs')
+const pairs=[['Desktop at 1280px','settled','check1280'],['Mobile at 390px','audit0390','check390'],['Tablet at 900px','audit0900','check900']]
+const shots=[['Difference',1300],['Features',2200],['Use cases',3100],['Workflow',4700],['Results',6950],['Examples',8010],['Testimonials',9620],['Pricing',10400],['FAQ',11500],['Closing section and footer',13000]]
+const photo=(src,title)=>'<figure><figcaption>'+title+'</figcaption><a href="verseo-audit-data/'+src+'.jpg"><img src="verseo-audit-data/'+src+'.jpg" alt="'+title+'"></a></figure>'
+fs.writeFileSync('Verseo-implementation.html',`<!DOCTYPE html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Verseo implementation review</title>
+<style>body{max-width:1550px;margin:4% auto;padding:0 4%;font:16px/1.5 system-ui;color:#182532;background:#f5f7fa}section{margin:48px auto;border-top:1px solid #ccd6df}div{display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{margin:0}img{width:100%;border:1px solid #dae1e8;border-radius:8px}figcaption{font-weight:600;margin:6px 0}a{color:#165f96}p{max-width:800px}table{border-collapse:collapse}td,th{text-align:left;padding:8px 20px;border-bottom:1px solid #dde5ef}@media(max-width:700px){div{grid-template-columns:1fr}td,th{padding:5px}}</style><main>
+<h1>Verseo implementation review</h1>
+<p><a href="https://verseo.framer.website/">Live reference</a> &nbsp; / &nbsp; <a href="http://127.0.0.1:4173/">Local preview</a> &nbsp; / &nbsp; <a href="Verseo-comparison.html">Before implementation</a></p>
+<h2>Hero positions in CSS pixels</h2>
+<p>Reference and local measurements agree at these three widths. The values give the top of each element relative to the viewport.</p>
+<table><tr><th>Width</th><th>Headline</th><th>Buttons</th><th>Prompt</th></tr><tr><td>390</td><td>149</td><td>401</td><td>543</td></tr><tr><td>900</td><td>209</td><td>420</td><td>509</td></tr><tr><td>1280</td><td>222</td><td>450</td><td>531</td></tr></table>
+<p>Open any image for a full-size view. The phone and tablet references were captured during the original audit. Animated layers can appear at different stages. The local version omits the Framer hosting badge.</p>
+`+pairs.map(([name,a,b])=>'<section><h2>'+name+'</h2><div '+(name.startsWith('Mobile')?'style="max-width:800px"':'')+'>'+photo(a,'Reference')+photo(b,'Current build')+'</div></section>').join('')+'<section><h2>Local scroll checks</h2><p>Sampled at 1280 × 900. These frames show the page at selected scroll positions, including partially visible sections and moving counters.</p><div>'+shots.map(([name,y])=>photo('after'+y,name)).join('')+'</div></section></main></html>')
